@@ -1,0 +1,75 @@
+name: Private draft validation
+
+# Runs a validation task shipped inside a source bundle stored on a draft release.
+# Inputs and results stay on that draft (visible only to repository writers) because
+# they include unpublished test texts and voice packages; the task's detailed output
+# is saved as log.txt inside the result asset on the same draft.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Draft release holding the inputs and receiving the results
+        required: true
+        type: string
+      bundle_sha256:
+        description: SHA-256 of the source bundle asset named bundle-<sha256>.tar.gz
+        required: true
+        type: string
+      task:
+        description: Task name understood by the bundle
+        required: true
+        type: string
+      runner:
+        description: Hosted runner
+        type: choice
+        options: [ubuntu-24.04, ubuntu-24.04-arm]
+        default: ubuntu-24.04
+      build_result:
+        description: Optional earlier result asset on the same draft
+        required: false
+        type: string
+
+permissions:
+  contents: write  # Reading and writing draft release assets requires write access.
+
+jobs:
+  run:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      GH_PAGER: cat
+      TAG: ${{ inputs.tag }}
+      TASK: ${{ inputs.task }}
+      BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
+      BUILD_RESULT: ${{ inputs.build_result }}
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run the task with inputs and results kept on the draft
+        shell: bash
+        run: |
+          set -uo pipefail
+          [[ "$TAG" =~ ^scenevox-qa-[0-9a-z.-]{1,40}$ ]]
+          [[ "$TASK" =~ ^[a-z0-9-]{1,40}$ ]]
+          [[ "$BUNDLE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ -z "$BUILD_RESULT" || "$BUILD_RESULT" =~ ^result-[0-9]+-[a-z0-9-]+\.tar\.gz$ ]]
+          [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == true ]]
+          work="$RUNNER_TEMP/work"; mkdir -p "$work/out" "$work/src"
+          gh release download "$TAG" -p "bundle-$BUNDLE_SHA256.tar.gz" -D "$work"
+          echo "$BUNDLE_SHA256  $work/bundle-$BUNDLE_SHA256.tar.gz" | sha256sum -c - >/dev/null
+          tar -xzf "$work/bundle-$BUNDLE_SHA256.tar.gz" -C "$work/src"
+          cd "$work/src"
+          status=0
+          bash tools/public-runner/run.sh "$TASK" "$work/out" > "$work/out/log.txt" 2>&1 || status=$?
+          name="result-$GITHUB_RUN_ID-$TASK.tar.gz"
+          tar -czf "$work/$name" -C "$work/out" .
+          gh release upload "$TAG" "$work/$name" --clobber >/dev/null
+          echo "task status $status, result $(sha256sum "$work/$name" | cut -c1-64)"
+          exit "$status"
