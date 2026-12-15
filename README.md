@@ -1,10 +1,14 @@
 # SceneVox TTS
 
-[查看最新正式版](https://github.com/iamnevillechen-max/smartvoice-android-releases/releases/latest) · [直接下载 2.4.2 安卓安装包（ARM64）](https://github.com/iamnevillechen-max/smartvoice-android-releases/releases/download/scenevox-v2.4.2/SceneVox-TTS-2.4.2-arm64.apk)
+[查看最新正式版](https://github.com/iamnevillechen-max/smartvoice-android-releases/releases/latest) · [直接下载 2.4.3 安卓安装包（ARM64）](https://github.com/iamnevillechen-max/smartvoice-android-releases/releases/download/scenevox-v2.4.3/SceneVox-TTS-2.4.3-arm64.apk)
 
 手机上打开 SceneVox，在「用户 → 检查更新」可下载并安装新版。「上传诊断日志」只在点选后提交。
 
 Android 系统文字转语音引擎，支持多引擎音色、按语言朗读、多角色对话、场景音效和本地声音克隆。
+
+婷婷和 Samantha 的齿音可以分别调节。在「声音」点选音色，在「齿音」选择「柔和」或「更柔和」，然后保存。默认是「原声」。读屏分句朗读时，雨声可以延续到简短的叙述。
+
+[试听雨夜对话与敲门声](https://github.com/iamnevillechen-max/smartvoice-android-releases/releases/download/scenevox-v2.4.3/SceneVox-2.4.3-Rain-Scene.wav) · [试听婷婷的原声、柔和、更柔和](https://github.com/iamnevillechen-max/smartvoice-android-releases/releases/download/scenevox-v2.4.3/SceneVox-2.4.3-Ting-Ting.wav)
 
 默认旁白为中文婷婷、英文 Samantha。在「人物 → 更多」打开「自动角色配音」后，朗读小说时会为识别到的人物分配声音。在「人物」里按姓名搜索，点姓名即可试听，也可以更换声音或调整语速、音调和音量。
 

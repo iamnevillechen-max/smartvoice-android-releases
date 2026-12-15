@@ -1,15 +1,15 @@
 {
-  "versionCode": 108,
-  "versionName": "2.4.2",
+  "versionCode": 109,
+  "versionName": "2.4.3",
   "minSdk": 26,
-  "bytes": 296535331,
-  "sha256": "758b4a7bef492edb055ad149ecc549fb3c7ab914f9fda0fbd071c24474d2f671",
+  "bytes": 296539427,
+  "sha256": "6c6a29de3e9ad805b92650aaeaab1a6bbe1dc5c0a9e04cb602a29be250fa3932",
   "packageName": "com.scenevox.tts",
   "notesLocalized": {
-    "zh-CN": "随包可用 292 段音效。配音支持跨段雨声、敲门与对话叠播，进屋渐弱。可分别调节背景、动作、淡入淡出、隔墙音量、过渡时间和缓存上限。读屏不等待音效下载。改进人物选声、中英及表情衔接、大语音包续传和导入校验。自动配音可能漏掉或错配部分场景。",
-    "zh-TW": "隨包可用 292 段音效。配音支援跨段雨聲、敲門與對話疊播，進屋漸弱。可分別調節背景、動作、淡入淡出、隔牆音量、過渡時間和快取上限。讀屏不等待音效下載。改進人物選聲、中英及表情銜接、大語音包續傳和匯入校驗。自動配音可能漏掉或錯配部分場景。",
-    "en-US": "292 recordings are included. Rain can continue under dialogue and knocks, fading as you go indoors. Adjust ambience, actions, fades, indoor levels, transition time and the temporary cache limit. Screen reader speech skips the wait for sound downloads. Improved voice casting, mixed language and emoji flow, voice pack resume and import checks. Automatic cues can be missed or incorrect."
+    "zh-CN": "婷婷和 Samantha 可分别调节齿音。打开「声音」，点选音色，在「齿音」中选「柔和」或「更柔和」并保存，默认保留原声。改善分句朗读时的雨声衔接，减少把地点当成动作的误响。自动配音仍可能认错人物、漏配或错配音效。",
+    "zh-TW": "婷婷和 Samantha 可分別調節齒音。打開「聲音」，點選音色，在「齒音」中選「柔和」或「更柔和」並儲存，預設保留原聲。改善分句朗讀時的雨聲銜接，減少把地點當成動作的誤響。自動配音仍可能認錯人物、漏配或錯配音效。",
+    "en-US": "Adjust sibilance separately for Ting-Ting and Samantha in Voices. Choose Gentle or Extra gentle and save. Original remains the default. Rain carries across short narrative sentences, and location descriptions are less likely to trigger action sounds. Speaker and sound matching can still make mistakes."
   },
-  "apkUrl": "https://github.com/iamnevillechen-max/smartvoice-android-releases/releases/download/scenevox-v2.4.2/SceneVox-TTS-2.4.2-arm64.apk",
-  "notes": "随包可用 292 段音效。配音支持跨段雨声、敲门与对话叠播，进屋渐弱。可分别调节背景、动作、淡入淡出、隔墙音量、过渡时间和缓存上限。读屏不等待音效下载。改进人物选声、中英及表情衔接、大语音包续传和导入校验。自动配音可能漏掉或错配部分场景。"
+  "apkUrl": "https://github.com/iamnevillechen-max/smartvoice-android-releases/releases/download/scenevox-v2.4.3/SceneVox-TTS-2.4.3-arm64.apk",
+  "notes": "婷婷和 Samantha 可分别调节齿音。打开「声音」，点选音色，在「齿音」中选「柔和」或「更柔和」并保存，默认保留原声。改善分句朗读时的雨声衔接，减少把地点当成动作的误响。自动配音仍可能认错人物、漏配或错配音效。"
 }
